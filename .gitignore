@@ -4,3 +4,4 @@ tardis_raw/
 heatmap.html
 *.part
 __pycache__/
+candles/
