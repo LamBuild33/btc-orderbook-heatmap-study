@@ -49,5 +49,5 @@ Details: MAIN_TEST_RESULTS.md.
 
 ## Still open
 - Main test on recorder data: continuous days, multi-day walls, 24-hour
-  bounce window. Due ~2026-11-28.
+  bounce window. Done 2026-12-17: REJECTED (see MAIN_TEST_RESULTS.md).
 - Trade log column: wall none / spot / perp / both, plus turn before / at / past.
