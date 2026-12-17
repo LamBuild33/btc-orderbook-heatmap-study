@@ -178,3 +178,63 @@ band in the most recent completed candle).
 
 ## Reported but not judged
 - Each tier's rate and count, by year, and buy vs sell side.
+
+---
+
+# Amendment 6: Recorder gaps (applies to the main test)
+
+Added: 2026-12-17, before any wall, touch or outcome was looked at.
+Seen so far: only WHEN the recorder ran (timestamps). It caught 51% of
+minutes from Oct 17 to Dec 17; it was off most nights (about 10:00-17:00
+UTC) and had long outages (Oct 24-25, Oct 26-28, Nov 25-28, Nov 30-Dec 9).
+Nothing about prices, walls or bounces has been looked at.
+This is a measurement fix plus one extra, labeled reading. Everything in the
+main test not named here stays the same.
+
+## Fix 1: price during gaps
+- The order book is only known at minutes the recorder ran.
+- Price at minutes the recorder did NOT run comes from Coinbase BTC-USD
+  public 1-minute candles (close price). If a minute has no candle, use the
+  last earlier close. Recorder minutes keep the recorder's mid price.
+- Price is only used for touches and bounce outcomes, never for walls.
+
+## Fix 2: in view (same reason as Amendment 3)
+- The recorder only keeps orders within 10% of price. Bands, walls and
+  ordinary levels only count while the band is within 5% of price at
+  that minute. A band outside 5% is treated as not visible, not as gone.
+
+## Touches
+- A touch only counts at a minute the recorder ran (the book is visible).
+- If price came within $50 of the band during any gap minute after the wall
+  qualified and before the recorded touch, that band is skipped for that
+  24 hours (the real first touch was not seen).
+- Ordinary levels: same rules, same in-view rule.
+
+## Reading A (official verdict): rules as written
+- Wall: at least 3x typical band size in every snapshot of the previous
+  6 clock hours, at most 5% of those minutes missing. A night gap resets it.
+- Bounce: as written (1% away before 0.5% through, within 24 hours),
+  measured with Fix 1 price.
+
+## Reading B (extra, weaker, labeled): overnight bridge
+- Same as A, except the 6-hour hold counts the most recent 360 RECORDED
+  snapshots, skipping gap time, if no single gap inside them is longer
+  than 12 hours. A gap over 12 hours resets the hold.
+- Weaker because nobody saw the book during the gap. Judged with the same
+  numbers, but only Reading A decides.
+
+## Windows and judging
+- Main window: 2026-10-17 06:55 UTC to 2026-11-28 23:59 UTC (touches).
+  Outcomes may run past the end.
+- Halves: weeks 1-3 = touches before 2026-11-07 00:00 UTC; weeks 4-6 = after.
+- Verdict rules unchanged: CONFIRMED / REJECTED / INCONCLUSIVE as written,
+  minimum 30 wall touches.
+- If Reading A is INCONCLUSIVE or under 30 touches: extend once, touches
+  2026-11-29 to 2026-12-26 UTC, scored after Dec 26 with these same rules.
+  Then decide on all data pooled, and walls must not lose in any of the three
+  blocks (weeks 1-3, weeks 4-6, extension).
+
+## Reported but not judged
+- Gap log (every gap over 2 hours), recorded share of minutes.
+- Buy walls and sell walls separately; walls that vanished in view before
+  being touched; touches skipped because of gaps.
