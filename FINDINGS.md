@@ -43,6 +43,10 @@ as confluence, at least on intraday horizons.
 - Coinbase data; I watch Binance on CoinGlass. Their books can differ a lot.
 - "Big bands get pushed through" is a new, untested idea.
 
+## Main 24h test result (Amendment 6)
+Main 24h test (Amendment 6): REJECTED; heatmap stays a by-eye map, no confluence weight.
+Details: MAIN_TEST_RESULTS.md.
+
 ## Still open
 - Main test on recorder data: continuous days, multi-day walls, 24-hour
   bounce window. Due ~2026-11-28.
